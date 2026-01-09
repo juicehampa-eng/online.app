@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هامبا جوس - طلبات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff8c00">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>هامبا جوس 🍹</h1>
+        <p>عصائر طبيعية ومنعشة</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="showCategory('fresh')">فريش</button>
+        <button class="tab-btn" onclick="showCategory('cocktails')">كوكتيلات</button>
+        <button class="tab-btn" onclick="showCategory('dishes')">أطباق</button>
+        <button class="tab-btn" onclick="showCategory('icecream')">آيس كريم</button>
+        <button class="tab-btn" onclick="showCategory('mojito')">موهيتو</button>
+    </nav>
+
+    <!-- Products Container -->
+    <main id="product-grid" class="product-grid">
+        <!-- المنتجات ستظهر هنا بواسطة JavaScript -->
+    </main>
+
+    <!-- Cart Summary (Floating) -->
+    <div class="cart-summary" id="cart-summary" onclick="toggleCartModal()">
+        <span>السلة (<span id="cart-count">0</span>) صنف</span>
+        <button>عرض الطلب</button>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCartModal()">&times;</span>
+            <h2>تفاصيل الطلب</h2>
+            <div id="cart-items-list"></div>
+            
+            <hr>
+            
+            <h3>بيانات التوصيل</h3>
+            <form id="order-form">
+                <input type="text" id="cust-name" placeholder="الاسم الكامل" required>
+                <input type="tel" id="cust-phone" placeholder="رقم التواصل" required>
+                <input type="text" id="cust-address" placeholder="الموقع / العنوان" required>
+                <textarea id="cust-notes" placeholder="ملاحظات (سكر قليل، بدون ثلج...)"></textarea>
+                
+                <div class="send-buttons">
+                    <button type="button" class="btn-whatsapp" onclick="sendOrder('whatsapp')">إرسال عبر واتساب</button>
+                    <button type="button" class="btn-email" onclick="sendOrder('email')">إرسال عبر الإيميل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
